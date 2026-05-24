@@ -1,33 +1,16 @@
-# 数据文件
-*.png
-*.jpg
-*.jpeg
-*.gif
-*.pdf
-
-# 保留目录结构
-!*/.gitkeep
-
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-venv/
-ENV/
-
-# IDE
-.idea/
-.vscode/
-*.swp
-*.swo
-
 # 系统文件
 .DS_Store
 Thumbs.db
 
-# 大文件标记
-*.csv.gz
-*.zip
-*.tar.gz
+# Python
+__pycache__/
+*.py[cod]
+venv/
+
+# IDE
+.idea/
+.vscode/
+
+# 临时文件
+*.tmp
+*.log

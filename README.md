@@ -1,65 +1,88 @@
-# 中国证券报多模态情绪数据集 (CSJ Multimodal Sentiment Dataset)
+# 中国证券报多模态数据集 (CSJ Multimodal Dataset)
 
-基于《中国证券报》封面图片与文本的多模态投资者情绪数据集
+基于《中国证券报》封面图片与文本的多模态数据集
 
 ## 数据来源
 
 - **来源媒体**：《中国证券报》（新华社主管，证监会指定信息披露媒体）
 - **时间范围**：2015年1月 - 2025年12月
-- **采集方式**：从官网每日下载PDF格式封面，经版面识别提取图片与OCR文本
+- **采集方式**：从官网每日下载PDF格式封面
 
 ## 数据处理流程
 
-### 1. PDF 解析与提取
-- 使用 **DocLayout-YOLO** 进行版面识别
-- 使用 **PyMuPDF** 提取图片内容
-- 使用 **PaddleOCR** 提取文本内容
+### 1. PDF解析与布局分析
 
-### 2. 三阶段数据清洗
-采用渐进式过滤策略：
+使用 **DocLayout-YOLO** 进行文档布局分析：
 
-| 阶段 | 方法 | 过滤数量 | 说明 |
-|------|------|---------|------|
-| Stage 1 | 关键词过滤 | 199 条 | 去除非财经相关图片 |
-| Stage 2 | BERT语义分类 | - | 初步语义筛选 |
-| Stage 3 | LLM精细判别 | - | 最终质量把关 |
+```
+investor_sentiment/nodes/extraction/yolo_layout.py
+```
 
-**清洗结果**：
-- 输入总数：47,803 对图文
-- 清洗后保留：13,144 对（保留率 27.5%）
-- 图文配对率：99.59%
+**核心功能**：
+- 将PDF页面转换为图像（PyMuPDF，150 DPI）
+- 使用DocLayout-YOLO检测文档元素（标题、正文、图片、表格等）
+- 计算边界框距离，关联图片与文本区域
+- 基于YOLO检测区域提取文本内容
 
-### 3. 多模态情绪分类
+### 2. 图片文本提取
 
-使用 **豆包多模态大语言模型** (doubao-seed-2-0-mini-260215) 进行情绪分析：
+```
+investor_sentiment/nodes/extraction/extract_core.py
+investor_sentiment/nodes/extraction/extract.py
+```
 
-- **分类策略**：CoT思维链 + LIRA两级判别
-- **输出标签**：positive / negative / neutral
-- **置信度评分**：0.0 - 1.0
+**提取流程**：
+- PyMuPDF 提取图片内容
+- PaddleOCR 提取文本内容
+- 按日期组织存储
 
-**性能验证**：
-- F1 Score: 0.9516
-- Accuracy: 0.9331
-- 外部验证 (DeepSent): 87.1%
+### 3. 数据清洗
+
+```
+investor_sentiment/nodes/extraction/data_cleaner/
+├── data_cleaner_core.py      # 清洗流程主控制器
+├── image_cleaner.py          # 图片清洗器
+├── text_cleaner.py           # 文本清洗器
+├── image_filter_rules.py     # 规则筛选
+├── image_llm_filter.py       # 大模型筛选
+└── run_data_cleaner.py       # 独立运行入口
+```
+
+**两阶段图片筛选**：
+
+| 阶段 | 方法 | 说明 |
+|------|------|------|
+| Stage 1 | 规则筛选 | 文件大小、尺寸、长宽比、格式验证 |
+| Stage 2 | 大模型筛选 | 豆包MLLM智能识别财经相关图片 |
+
+**清洗规则**：
+- 文件存在性检查
+- 文件大小 > 1KB
+- 支持格式：PNG, JPEG, JPG, BMP, GIF
+- 最小尺寸 > 10px
+- 剔除二维码、标题栏、装饰元素等非新闻配图
 
 ## 数据集内容
 
 ### 目录结构
 
 ```
-CSJ-Multimodal-Sentiment/
+CSJ-Multimodal-Dataset/
 ├── images/                     # 图片数据
 │   └── {year}/{month}/{day}/   # 按日期组织
 │       └── {date}_{page}_img{n}.png
 ├── texts/                      # OCR文本
 │   └── {year}/{month}/{day}/   # 按日期组织
 │       └── {date}_{page}_img{n}.txt
-├── sentiment_results/          # 情绪分析结果
-│   ├── photopes_monthly/       # 月度PhotoPes指数
-│   ├── textpes_monthly/        # 月度TextPes指数
-│   └── cleaned_data.csv        # 完整清洗记录
 └── README.md
 ```
+
+### 数据统计
+
+| 数据类型 | 时间范围 | 数量 |
+|---------|---------|------|
+| 图片 | 2015-2025 | 35,074 张 |
+| 文本 | 2015-2025 | 35,074 条 |
 
 ### 文件命名规则
 
@@ -67,55 +90,39 @@ CSJ-Multimodal-Sentiment/
 {YYYY-MM-DD}_{版面}_p{页码}_img{序号}.{ext}
 
 示例：
-2022-01-01_A01_p1_img1.png  # 2022年1月1日 A01版 第1页 第1张图
-2022-01-01_A01_p1_img1.txt  # 对应OCR文本
+2015-01-05_A01_p1_img1.png  # 2015年1月5日 A01版 第1页 第1张图
+2015-01-05_A01_p1_img1.txt  # 对应OCR文本
 ```
-
-### 数据字段说明
-
-**cleaned_data.csv** 字段：
-
-| 字段 | 说明 |
-|------|------|
-| pair_id | 图文配对ID (YYYYMMDD_版面_img序号) |
-| 图片路径 | 图片文件路径 |
-| 文字路径 | OCR文本文件路径 |
-| 对应文字内容 | OCR提取的文字 |
-| 报纸日期 | 出版日期 |
-| 版面编号 | 报纸版面 |
-| sentiment | 情绪标签 |
-| sentiment_confidence | 情绪置信度 |
-| sentiment_reason | LLM情绪判断理由 |
-| image_type | 图片类型 (活动照片/数据图表/场景照片等) |
 
 ## 使用说明
 
-### 下载方式
+### 下载
 
 ```bash
-git clone https://github.com/你的用户名/CSJ-Multimodal-Sentiment.git
+git clone https://github.com/你的用户名/CSJ-Multimodal-Dataset.git
 ```
 
 ### 数据加载示例
 
 ```python
-import pandas as pd
+from PIL import Image
+import os
 
-# 加载清洗记录
-df = pd.read_csv('sentiment_results/cleaned_data.csv')
+# 读取单张图片
+img_path = 'images/2022/01/01/2022-01-01_A01_p1_img1.png'
+img = Image.open(img_path)
 
-# 查看情绪分布
-print(df['sentiment'].value_counts())
+# 读取对应文本
+txt_path = img_path.replace('images', 'texts').replace('.png', '.txt')
+with open(txt_path, 'r', encoding='utf-8') as f:
+    text = f.read()
+
+print(f"图片尺寸: {img.size}")
+print(f"文本内容: {text[:100]}...")
 ```
 
 ## 许可证
 
-本项目数据仅供学术研究使用，请勿用于商业目的。
+本数据集仅供学术研究使用，请勿用于商业目的。
 
 数据来源于《中国证券报》公开出版物，图片版权归原作者及相关机构所有。
-
-## 致谢
-
-方法论参考：
-- Obaid & Pukthuanthong (2022) - 图片情绪指数构建方法
-- Zhang et al. (2025) - 文本情绪分析方法
