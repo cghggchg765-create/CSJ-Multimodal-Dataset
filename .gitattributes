@@ -1,0 +1,9 @@
+# 图片文件使用 Git LFS
+*.png filter=lfs diff=lfs merge=lfs -text
+*.jpg filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.gif filter=lfs diff=lfs merge=lfs -text
+# CSV 文件使用 Git LFS（大文件）
+*.csv filter=lfs diff=lfs merge=lfs -text
+# JSON 大文件
+cleaned/pes/*.json filter=lfs diff=lfs merge=lfs -text

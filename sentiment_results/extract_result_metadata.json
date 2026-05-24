@@ -1,0 +1,160 @@
+{
+  "summary": {
+    "total_images": 47606,
+    "total_texts": 47803,
+    "total_records": 47803,
+    "paired_count": 47606,
+    "image_only_count": 0,
+    "text_only_count": 197,
+    "pairing_rate_pct": 99.59,
+    "error_count": 0,
+    "total_size_mb": 4027.28,
+    "execution_time_s": 55.49,
+    "generated_at": "2026-04-25T23:08:02.465058"
+  },
+  "distribution": {
+    "by_year": {
+      "2022": 13334,
+      "2023": 12310,
+      "2024": 10753,
+      "2025": 11406
+    },
+    "by_month": {
+      "202201": 1008,
+      "202202": 809,
+      "202203": 1449,
+      "202204": 1053,
+      "202205": 1030,
+      "202206": 1158,
+      "202207": 1226,
+      "202208": 1230,
+      "202209": 1110,
+      "202210": 888,
+      "202211": 1154,
+      "202212": 1219,
+      "202301": 792,
+      "202302": 1004,
+      "202303": 1375,
+      "202304": 1113,
+      "202305": 1046,
+      "202306": 998,
+      "202307": 1093,
+      "202308": 1074,
+      "202309": 978,
+      "202310": 759,
+      "202311": 1082,
+      "202312": 996,
+      "202401": 925,
+      "202402": 611,
+      "202403": 1193,
+      "202404": 882,
+      "202405": 829,
+      "202406": 891,
+      "202407": 981,
+      "202408": 1030,
+      "202409": 793,
+      "202410": 751,
+      "202411": 921,
+      "202412": 946,
+      "202501": 765,
+      "202502": 756,
+      "202503": 1091,
+      "202504": 930,
+      "202505": 867,
+      "202506": 1163,
+      "202507": 987,
+      "202508": 984,
+      "202509": 936,
+      "202510": 785,
+      "202511": 1066,
+      "202512": 1076
+    }
+  },
+  "details": {
+    "pairing_details_sample": [
+      {
+        "pair_id": "20220101_A01_img01",
+        "status": "完整配对",
+        "image_path": "F:\\deskop\\lw\\data\\output\\images\\2022\\01\\01\\2022-01-01_A01_p1_img1.png",
+        "text_path": "F:\\deskop\\lw\\data\\output\\texts\\2022\\01\\01\\2022-01-01_A01_p1_img1.txt",
+        "date": "20220101",
+        "timestamp": "2026-04-25T23:08:01.226210"
+      },
+      {
+        "pair_id": "20220101_A01_img10",
+        "status": "完整配对",
+        "image_path": "F:\\deskop\\lw\\data\\output\\images\\2022\\01\\01\\2022-01-01_A01_p1_img10.png",
+        "text_path": "F:\\deskop\\lw\\data\\output\\texts\\2022\\01\\01\\2022-01-01_A01_p1_img10.txt",
+        "date": "20220101",
+        "timestamp": "2026-04-25T23:08:01.226210"
+      },
+      {
+        "pair_id": "20220101_A01_img11",
+        "status": "完整配对",
+        "image_path": "F:\\deskop\\lw\\data\\output\\images\\2022\\01\\01\\2022-01-01_A01_p1_img11.png",
+        "text_path": "F:\\deskop\\lw\\data\\output\\texts\\2022\\01\\01\\2022-01-01_A01_p1_img11.txt",
+        "date": "20220101",
+        "timestamp": "2026-04-25T23:08:01.226210"
+      },
+      {
+        "pair_id": "20220101_A01_img12",
+        "status": "完整配对",
+        "image_path": "F:\\deskop\\lw\\data\\output\\images\\2022\\01\\01\\2022-01-01_A01_p1_img12.png",
+        "text_path": "F:\\deskop\\lw\\data\\output\\texts\\2022\\01\\01\\2022-01-01_A01_p1_img12.txt",
+        "date": "20220101",
+        "timestamp": "2026-04-25T23:08:01.226210"
+      },
+      {
+        "pair_id": "20220101_A01_img13",
+        "status": "完整配对",
+        "image_path": "F:\\deskop\\lw\\data\\output\\images\\2022\\01\\01\\2022-01-01_A01_p1_img13.png",
+        "text_path": "F:\\deskop\\lw\\data\\output\\texts\\2022\\01\\01\\2022-01-01_A01_p1_img13.txt",
+        "date": "20220101",
+        "timestamp": "2026-04-25T23:08:01.226210"
+      },
+      {
+        "pair_id": "20220101_A01_img02",
+        "status": "完整配对",
+        "image_path": "F:\\deskop\\lw\\data\\output\\images\\2022\\01\\01\\2022-01-01_A01_p1_img2.png",
+        "text_path": "F:\\deskop\\lw\\data\\output\\texts\\2022\\01\\01\\2022-01-01_A01_p1_img2.txt",
+        "date": "20220101",
+        "timestamp": "2026-04-25T23:08:01.226210"
+      },
+      {
+        "pair_id": "20220101_A01_img03",
+        "status": "完整配对",
+        "image_path": "F:\\deskop\\lw\\data\\output\\images\\2022\\01\\01\\2022-01-01_A01_p1_img3.png",
+        "text_path": "F:\\deskop\\lw\\data\\output\\texts\\2022\\01\\01\\2022-01-01_A01_p1_img3.txt",
+        "date": "20220101",
+        "timestamp": "2026-04-25T23:08:01.226210"
+      },
+      {
+        "pair_id": "20220101_A01_img04",
+        "status": "完整配对",
+        "image_path": "F:\\deskop\\lw\\data\\output\\images\\2022\\01\\01\\2022-01-01_A01_p1_img4.png",
+        "text_path": "F:\\deskop\\lw\\data\\output\\texts\\2022\\01\\01\\2022-01-01_A01_p1_img4.txt",
+        "date": "20220101",
+        "timestamp": "2026-04-25T23:08:01.226210"
+      },
+      {
+        "pair_id": "20220101_A01_img05",
+        "status": "完整配对",
+        "image_path": "F:\\deskop\\lw\\data\\output\\images\\2022\\01\\01\\2022-01-01_A01_p1_img5.png",
+        "text_path": "F:\\deskop\\lw\\data\\output\\texts\\2022\\01\\01\\2022-01-01_A01_p1_img5.txt",
+        "date": "20220101",
+        "timestamp": "2026-04-25T23:08:01.226210"
+      },
+      {
+        "pair_id": "20220101_A01_img06",
+        "status": "完整配对",
+        "image_path": "F:\\deskop\\lw\\data\\output\\images\\2022\\01\\01\\2022-01-01_A01_p1_img6.png",
+        "text_path": "F:\\deskop\\lw\\data\\output\\texts\\2022\\01\\01\\2022-01-01_A01_p1_img6.txt",
+        "date": "20220101",
+        "timestamp": "2026-04-25T23:08:01.226210"
+      }
+    ],
+    "errors": []
+  },
+  "output_csv": "F:\\deskop\\lw\\data\\interim\\extract_result.csv",
+  "generated_by": "01b_build_manifest.py"
+}
